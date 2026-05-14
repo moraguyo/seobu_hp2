@@ -1,0 +1,398 @@
+@* Main_v2.cshtml *@
+@{
+    string layoutPath = "/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp";
+    string cssFile = layoutPath + "/Contents/Main_v2.css";
+    string jsFile = layoutPath + "/Scripts/Main_v2.js";
+    string imgPath = layoutPath + "/images";
+}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서부제일교회</title>
+
+    <!-- Fonts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Pinyon+Script&display=swap">
+
+    <!-- Libraries CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/tippy.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="@cssFile">
+</head>
+<body>
+
+    <main id="main">
+        <!-- Header -->
+        <header class="main-header" id="main-header">
+            <div class="header-bg"></div>
+            <div class="logo-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M5 8h14" />
+                </svg>
+                <span class="logo-text">서부제일교회</span>
+            </div>
+            <nav class="main-nav">
+                <a href="#" class="nav-link">교회소개</a>
+                <a href="#" class="nav-link">예배와찬양</a>
+                <a href="#" class="nav-link">다음세대</a>
+                <a href="#" class="nav-link">사역</a>
+                <a href="#" class="nav-link">선교/나눔</a>
+                <a href="#" class="nav-link">교회소식</a>
+                <a href="#" class="nav-link">후원</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-sec" id="main1">
+            <div class="swiper swiper-hero">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide hero-slide">
+                        <img src="@imgPath/slide_01.jpg" alt="Hero 1" class="hero-img">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">
+                                고요히, <br>주님 앞에 머무는 시간
+                            </h1>
+                        </div>
+                    </div>
+                    <div class="swiper-slide hero-slide">
+                        <img src="@imgPath/slide_02.jpg" alt="Hero 2" class="hero-img">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <h1 class="hero-title">
+                                고요히, <br>주님 앞에 머무는 시간
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <button class="hero-nav-btn btn-prev">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                </button>
+                <button class="hero-nav-btn btn-next">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                </button>
+
+                <!-- Pagination -->
+                <div class="hero-pagination swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- Welcome Section -->
+        <section class="welcome-sec" id="main2">
+            <div class="sticky-container">
+                <!-- Abstract Image Layer -->
+                <div class="welcome-img-layer" id="welcome-bg-img">
+                    <div class="welcome-overlay"></div>
+                </div>
+
+                <!-- Cross Layer -->
+                <div class="cross-layer">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2v20M5 8h14" />
+                    </svg>
+                </div>
+
+                <!-- Text Layer -->
+                <div class="welcome-text-layer">
+                    <h2 class="welcome-title">
+                        <span class="welcome-script">welcome to</span>
+                        Seobujeil Church
+                    </h2>
+
+                    <!-- Icon Buttons Group -->
+                    <div class="icon-btn-group">
+                        <a href="#" class="icon-btn">
+                            <div class="icon-circle">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            </div>
+                            <span class="icon-label">인사말</span>
+                        </a>
+                        <a href="#" class="icon-btn">
+                            <div class="icon-circle">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            </div>
+                            <span class="icon-label">예배안내</span>
+                        </a>
+                        <a href="#" class="icon-btn">
+                            <div class="icon-circle">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            </div>
+                            <span class="icon-label">공간안내</span>
+                        </a>
+                        <a href="#" class="icon-btn">
+                            <div class="icon-circle">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                            </div>
+                            <span class="icon-label">오시는길</span>
+                        </a>
+                        <a href="#" class="icon-btn">
+                            <div class="icon-circle">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                            </div>
+                            <span class="icon-label">주보</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sermon Section -->
+        <section class="sermon-sec" id="main3">
+            <div class="container-custom">
+                <div class="sec-header" data-aos="fade-up">
+                    <h2 class="sec-title">SERMON</h2>
+                    <a href="#" class="view-all">
+                        전체보기
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+
+                <div class="sermon-grid">
+                    <!-- Sermon 1 -->
+                    <div class="sermon-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="thumb-wrap">
+                            <img src="@imgPath/sermon_01.jpg" alt="빛으로 오신 예수" class="thumb-img">
+                            <div class="thumb-overlay"></div>
+                        </div>
+                        <h3 class="sermon-title">빛으로 오신 예수</h3>
+                        <p class="sermon-info">2026. 05. 10 | 김목사</p>
+                    </div>
+                    <!-- Sermon 2 -->
+                    <div class="sermon-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="thumb-wrap">
+                            <img src="@imgPath/sermon_02.jpg" alt="하나님의 부르심" class="thumb-img">
+                            <div class="thumb-overlay"></div>
+                        </div>
+                        <h3 class="sermon-title">하나님의 부르심</h3>
+                        <p class="sermon-info">2026. 05. 03 | 이목사</p>
+                    </div>
+                    <!-- Sermon 3 -->
+                    <div class="sermon-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="thumb-wrap">
+                            <img src="@imgPath/sermon_03.jpg" alt="은혜로 걷는 길" class="thumb-img">
+                            <div class="thumb-overlay"></div>
+                        </div>
+                        <h3 class="sermon-title">은혜로 걷는 길</h3>
+                        <p class="sermon-info">2026. 04. 26 | 박목사</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Gen Section -->
+        <section class="nextgen-sec" id="main4">
+            <div class="container-custom">
+                <h2 class="sec-title nextgen-title" data-aos="fade-up">NEXT GENERATION</h2>
+                <p class="nextgen-desc" data-aos="fade-up" data-aos-delay="100">
+                    믿음의 씨앗이 자라나는 곳,<br> 다음세대를 함께 세워갑니다.
+                </p>
+
+                <div class="dept-grid">
+                    <a href="#" class="dept-link" data-aos="fade-up" data-aos-delay="50">
+                        <img src="@imgPath/dept_infant.jpg" alt="영아부" class="dept-bg">
+                        <div class="dept-info">
+                            <span class="dept-name">영아부</span>
+                            <span class="dept-sep">·</span>
+                            <span class="dept-age">0–3세</span>
+                        </div>
+                        <svg class="dept-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#" class="dept-link" data-aos="fade-up" data-aos-delay="100">
+                        <img src="@imgPath/dept_kindergarten.jpg" alt="유치부" class="dept-bg">
+                        <div class="dept-info">
+                            <span class="dept-name">유치부</span>
+                            <span class="dept-sep">·</span>
+                            <span class="dept-age">4–7세</span>
+                        </div>
+                        <svg class="dept-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#" class="dept-link" data-aos="fade-up" data-aos-delay="150">
+                        <img src="@imgPath/dept_elementary_low.jpg" alt="유년부" class="dept-bg">
+                        <div class="dept-info">
+                            <span class="dept-name">유년부</span>
+                            <span class="dept-sep">·</span>
+                            <span class="dept-age">초1–초3</span>
+                        </div>
+                        <svg class="dept-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#" class="dept-link" data-aos="fade-up" data-aos-delay="200">
+                        <img src="@imgPath/dept_elementary_high.jpg" alt="초등부" class="dept-bg">
+                        <div class="dept-info">
+                            <span class="dept-name">초등부</span>
+                            <span class="dept-sep">·</span>
+                            <span class="dept-age">초4–초6</span>
+                        </div>
+                        <svg class="dept-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#" class="dept-link" data-aos="fade-up" data-aos-delay="250">
+                        <img src="@imgPath/dept_middle.jpg" alt="중등부" class="dept-bg">
+                        <div class="dept-info">
+                            <span class="dept-name">중등부</span>
+                            <span class="dept-sep">·</span>
+                            <span class="dept-age">중1–중3</span>
+                        </div>
+                        <svg class="dept-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#" class="dept-link" data-aos="fade-up" data-aos-delay="300">
+                        <img src="@imgPath/dept_high.jpg" alt="고등부" class="dept-bg">
+                        <div class="dept-info">
+                            <span class="dept-name">고등부</span>
+                            <span class="dept-sep">·</span>
+                            <span class="dept-age">고1–고3</span>
+                        </div>
+                        <svg class="dept-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#" class="dept-link" data-aos="fade-up" data-aos-delay="350">
+                        <img src="@imgPath/dept_youth.jpg" alt="청년부" class="dept-bg">
+                        <div class="dept-info">
+                            <span class="dept-name">청년부</span>
+                            <span class="dept-sep">·</span>
+                            <span class="dept-age">19–34세</span>
+                        </div>
+                        <svg class="dept-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="#" class="dept-link" data-aos="fade-up" data-aos-delay="400">
+                        <img src="@imgPath/dept_english.jpg" alt="어린이 영어예배부" class="dept-bg">
+                        <div class="dept-info">
+                            <span class="dept-name">어린이 영어예배부</span>
+                            <span class="dept-sep">·</span>
+                            <span class="dept-age">초등</span>
+                        </div>
+                        <svg class="dept-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ministry Section -->
+        <section class="ministry-sec" id="main5">
+            <div class="container-custom">
+                <div class="sec-header" data-aos="fade-up">
+                    <h2 class="sec-title">MINISTRY</h2>
+                </div>
+
+                <div class="ministry-grid">
+                    <a href="#" class="min-item" data-aos="fade-up" data-aos-delay="100">
+                        <img src="@imgPath/min_raising.jpg" alt="양육" class="min-img">
+                        <div class="min-grad"></div>
+                        <div class="min-content">
+                            <h3 class="min-label">양육</h3>
+                            <svg class="min-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </div>
+                    </a>
+                    <a href="#" class="min-item" data-aos="fade-up" data-aos-delay="200">
+                        <img src="@imgPath/min_evangelism.jpg" alt="전도" class="min-img">
+                        <div class="min-grad"></div>
+                        <div class="min-content">
+                            <h3 class="min-label">전도</h3>
+                            <svg class="min-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </div>
+                    </a>
+                    <a href="#" class="min-item" data-aos="fade-up" data-aos-delay="300">
+                        <img src="@imgPath/min_mission.jpg" alt="선교" class="min-img">
+                        <div class="min-grad"></div>
+                        <div class="min-content">
+                            <h3 class="min-label">선교</h3>
+                            <svg class="min-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </div>
+                    </a>
+                    <a href="#" class="min-item" data-aos="fade-up" data-aos-delay="400">
+                        <img src="@imgPath/min_culture.jpg" alt="문화" class="min-img">
+                        <div class="min-grad"></div>
+                        <div class="min-content">
+                            <h3 class="min-label">문화</h3>
+                            <svg class="min-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notice Section -->
+        <section class="notice-sec" id="main6">
+            <img src="@imgPath/notice_bg.jpg" alt="Abstract Background" class="notice-bg">
+            <div class="notice-overlay"></div>
+            <div class="notice-container">
+                <div class="notice-content" data-aos="fade-right">
+                    <p class="notice-tag">NOTICE</p>
+                    <h2 class="notice-title">
+                        서부제일교회에 오신 것을 환영합니다.<br>
+                        이곳에서 함께 예배하며,<br>
+                        함께 자라나기를 소망합니다.
+                    </h2>
+                </div>
+                <div class="notice-btn-wrap" data-aos="fade-left">
+                    <a href="#" class="notice-btn">
+                        <span class="notice-btn-text">교회소식 바로가기</span>
+                        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee -->
+        <div class="marquee-strip" id="main7">
+            <div class="marquee-wrapper">
+                <div class="marquee-content">
+                    <span class="marquee-item">WELCOME TO SEOBUJEIL CHURCH ✦</span>
+                    <span class="marquee-item">WELCOME TO SEOBUJEIL CHURCH ✦</span>
+                    <span class="marquee-item">WELCOME TO SEOBUJEIL CHURCH ✦</span>
+                    <span class="marquee-item">WELCOME TO SEOBUJEIL CHURCH ✦</span>
+                    <span class="marquee-item">WELCOME TO SEOBUJEIL CHURCH ✦</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer" id="main8">
+            <div class="container-custom">
+                <div class="footer-top">
+                    <div class="footer-logo-area">
+                        <svg class="footer-logo-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M5 8h14" />
+                        </svg>
+                        <div>
+                            <h3 class="footer-church-name">서부제일교회</h3>
+                            <p class="footer-pastor">담임목사 김목사</p>
+                        </div>
+                    </div>
+
+                    <div class="footer-info">
+                        <p>(54594) 서울특별시 강서구 서부로 37 서부제일교회</p>
+                        <p>Tel. 02)123-4567~8 | Fax. 02)123-4569</p>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p class="copyright">
+                        Copyright© @DateTime.Now.Year 서부제일교회. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Libraries JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="https://unpkg.com/tippy.js@6"></script>
+
+    <!-- Main JS -->
+    <script src="@jsFile"></script>
+</body>
+</html>
