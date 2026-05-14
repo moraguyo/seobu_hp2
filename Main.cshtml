@@ -1,0 +1,345 @@
+@using System.Linq;
+@using System.Text.RegularExpressions;
+@using DimodeCMS.Core.Models;
+@using DimodeCMS.Core.Business;
+@using DimodeCMS.Library;
+@using DimodeCMS.Modules.Models;
+@using DimodeCMS.Core.Contexts;
+@using System.Data;
+@{
+    /**/
+    UserDb db = (UserDb)ViewBag.DbContext;
+    string ver = DateTime.Now.ToString("yyyyMMddHHis");
+    CommonPack commonPack = ViewBag.CommonPack ?? new CommonPack();
+    DataLibrary dataLib = new DataLibrary();
+    ViewLibrary viewLib = new ViewLibrary();
+    CommonLibrary commonLib = new CommonLibrary();
+    EncodingLibrary encodingLib = new EncodingLibrary();
+    DocumentCategoryActs categoryActs = new DocumentCategoryActs(db);
+    List<int> activeMenus = commonPack.ActiveMenus ?? new List<int>();
+    Sitemenu LNB = commonPack.Lnb ?? new Sitemenu();
+    string layoutType = commonPack.LayoutType;
+    string layoutPath = "/UserData/sjchsjch/Layouts/sjchsjch_Layout";
+    var title = Html.Raw(commonPack.Title + (string.IsNullOrEmpty(commonPack.Title) ? "" : " - ") + commonPack.SiteName);
+
+    DocumentActs documentActs = new DocumentActs(db);
+    DocumentExtendedActs docExActs = new DocumentExtendedActs(db);
+
+    // 주일설교
+    List<Document> Sermon = db.Documents.Where(x => x.ModuleU == 7853).OrderByDescending(x => x.U).Take(2).ToList();
+
+    // 수요설교
+    List<DocumentJoin> Wed = documentActs.GetDocuments(new List<int> { 534 }, 3, "regdate", "DESC", new List<string> { "title", "thumbnail" }, null);
+
+    // 찬양대 (시온: 29, 노엘: 30, 임마누엘: 31, 호산나: 32) 통합 최신순 6개
+    List<DocumentJoin> allChoirs = documentActs.GetDocuments(new List<int> { 29, 30, 31, 32 }, 6, "regdate", "DESC", new List<string> { "title", "thumbnail" }, null);
+
+    // 뉴스 (교우소식 연동용 - B홈페이지 설정 기준 모듈 63 활용)
+    List<Document> news = db.Documents.Where(x => x.ModuleU == 63).OrderByDescending(x => x.U).Take(6).ToList();
+
+    // 갤러리 (모듈 65: 행사, 66: 새가족, 7869: 교회학교 통합 최신순 12개)
+    List<DocumentJoin> photoGallery = documentActs.GetDocuments(new List<int> { 65, 66, 7869 }, 12, "RegDate", "DESC", new List<string> { "thumbnail" }, true);
+
+    FileActs fileActs = new FileActs(db);
+    Dictionary<string, DataTable> datatables = ViewBag.DataTables ?? new Dictionary<string, DataTable>();
+    DataTable dt = new DataTable();
+    SitemapActs sitemapActs = new SitemapActs(db);
+
+    string cssFile = layoutPath + "/Contents/layout.main.css";
+    string jsFile = layoutPath + "/Scripts/layout.main.js";
+
+    string youtuch = "https://www.youtube.com/@%EC%95%88%EB%8F%99%EA%B5%90%ED%9A%8C-u8r/live";
+    List<DocumentExtendedJoin> documentExtendedJoins = ViewBag.DocumentExtendedJoins ?? new List<DocumentExtendedJoin>();
+
+    PopupActs popupActs = new PopupActs(db);
+    List<Popup> popups = popupActs.List;
+    long today = Convert.ToInt64(DateTime.Now.ToString("yyyyMMdd"));
+    string userAgent = HttpContext.Current.Request.UserAgent;
+
+    bool isMobile = false;
+
+    string[] browser = { "iphone", "ipod", "ipad", "android", "blackberry", "windows ce", "nokia", "webos", "opera mini", "sonyericsson", "opera mobi", "iemobile", "windows phone" };
+    for (int i = 0; i < browser.Length; i++)
+    {
+        if (userAgent.ToLower().Contains(browser[i]) == true)
+        {
+            isMobile = true;
+            break;
+        }
+    }
+}
+
+@section Styles {
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="@cssFile">
+}
+
+@section Scripts {
+    <!-- Custom JS -->
+    <script src="@jsFile"></script>
+}
+
+<section id="main1">
+    @Html.Action("Slider", "Widget", new { moduleU = 7804, slideTime = 5000, startDayKeyName = "startDate", expDayKeyName = "endDate", viewPath = "UserData/sjchsjch/Widgets/Views/Slider.cshtml" })
+</section>
+
+<section id="main2">
+    <div class="sticky-wrapper">
+        <!-- Abstract Image Layer -->
+        <div class="abstract-bg" style="background-image: url('/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/welcome_bg.jpg');">
+            <!-- Dark Overlay -->
+            <div class="overlay"></div>
+        </div>
+
+        <!-- Cross Layer -->
+        <div class="cross-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-8 h-8" aria-hidden="true">
+                <path d="M12 2v20M5 8h14" />
+            </svg>
+        </div>
+
+        <!-- Text Layer -->
+        <div class="text-layer">
+            <h2>
+                <span class="welcome-script">welcome to</span>
+                Seobujeil Church
+            </h2>
+
+            <!-- Icon Buttons Group -->
+            <div class="button-group">
+                <button class="icon-button" type="button">
+                    <div class="icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    </div>
+                    <span>인사말</span>
+                </button>
+                <button class="icon-button" type="button">
+                    <div class="icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <span>예배안내</span>
+                </button>
+                <button class="icon-button" type="button">
+                    <div class="icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    </div>
+                    <span>공간안내</span>
+                </button>
+                <button class="icon-button" type="button">
+                    <div class="icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                    </div>
+                    <span>오시는길</span>
+                </button>
+                <button class="icon-button" type="button">
+                    <div class="icon-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </div>
+                    <span>주보</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="main3">
+    <div class="container">
+        <div class="title-row">
+            <h2 class="sec-title">SERMON</h2>
+            <a href="/Module/7853" class="btn-more">전체보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
+        </div>
+
+        <div class="sermon-grid row">
+            @foreach (var item in Sermon)
+            {
+                <article class="sermon-item col-md-4" data-aos="fade-up">
+                    <div class="thumb">
+                        <img src="@item.Thumbnail" alt="@item.Title - 설교 섬네일" loading="lazy">
+                    </div>
+                    <h3>@item.Title</h3>
+                    <p>@item.RegDate.ToString("yyyy. MM. dd") | @item.Writer</p>
+                </article>
+            }
+            @if (Sermon.Count == 0) {
+                <p class="col-12 text-center">등록된 설교가 없습니다.</p>
+            }
+        </div>
+    </div>
+</section>
+
+<section id="main4">
+    <div class="container">
+        <h2 class="sec-title" data-aos="fade-up">NEXT GENERATION</h2>
+        <p class="sec-desc" data-aos="fade-up" data-aos-delay="100">
+            믿음의 씨앗이 자라나는 곳,<br> 다음세대를 함께 세워갑니다.
+        </p>
+
+        <div class="dept-grid row justify-content-center">
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">영아부</span>
+                        <span class="age">0–3세</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">유치부</span>
+                        <span class="age">4–7세</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">유년부</span>
+                        <span class="age">초1–초3</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">초등부</span>
+                        <span class="age">초4–초6</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">중등부</span>
+                        <span class="age">중1–중3</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">고등부</span>
+                        <span class="age">고1–고3</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">청년부</span>
+                        <span class="age">19–34세</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">어린이 영어예배부</span>
+                        <span class="age">초등</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="main5">
+    <div class="container">
+        <div class="title-row">
+            <h2 class="sec-title" data-aos="fade-up">MINISTRY</h2>
+        </div>
+
+        <div class="ministry-grid row">
+            <article class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                <a href="#" class="ministry-item">
+                    <img src="/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_edification.jpg" alt="양육 사역 이미지" loading="lazy">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h3>양육</h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </article>
+            <article class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                <a href="#" class="ministry-item">
+                    <img src="/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_evangelism.jpg" alt="전도 사역 이미지" loading="lazy">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h3>전도</h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </article>
+            <article class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                <a href="#" class="ministry-item">
+                    <img src="/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_mission.jpg" alt="선교 사역 이미지" loading="lazy">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h3>선교</h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </article>
+            <article class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                <a href="#" class="ministry-item">
+                    <img src="/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_culture.jpg" alt="문화 사역 이미지" loading="lazy">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h3>문화</h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="main6">
+    <div class="bg-img">
+        <img src="/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/notice_bg.jpg" alt="교회 소식 섹션 배경 이미지" loading="lazy">
+        <div class="bg-overlay"></div>
+    </div>
+    <div class="container">
+        <div class="content-row row">
+            <div class="text-area col-md-8">
+                <p class="tag">NOTICE</p>
+                <h2 data-aos="fade-right">
+                    서부제일교회에 오신 것을 환영합니다.<br>
+                    이곳에서 함께 예배하며,<br>
+                    함께 자라나기를 소망합니다.
+                </h2>
+            </div>
+            <div class="col-md-4 text-md-right">
+                <a href="#" class="btn-notice" data-aos="fade-left">
+                    <span>교회소식 바로가기</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="main7">
+    <div class="marquee-container">
+        <div class="marquee-content">
+            @for (int i = 0; i < 10; i++)
+            {
+                <span>WELCOME TO SEOBUJEIL CHURCH &#10022;</span>
+            }
+        </div>
+        <div class="marquee-content">
+            @for (int i = 0; i < 10; i++)
+            {
+                <span>WELCOME TO SEOBUJEIL CHURCH &#10022;</span>
+            }
+        </div>
+    </div>
+</div>

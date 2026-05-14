@@ -1,0 +1,131 @@
+@using DimodeCMS.Core.Models;
+@using DimodeCMS.Core.Business;
+@using DimodeCMS.Library;
+@{
+    CommonPack commonPack = ViewBag.CommonPack ?? new CommonPack();
+    string layoutPath = "/UserData/sjchsjch/Layouts/sjchsjch_Layout";
+    var title = Html.Raw(commonPack.Title + (string.IsNullOrEmpty(commonPack.Title) ? "" : " - ") + commonPack.SiteName);
+    var description = commonPack.Description;
+    var siteName = commonPack.SiteName;
+
+    // GNB Menus
+    List<Sitemenu> gnbMenus = commonPack.Sitemenus ?? new List<Sitemenu>();
+}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>@title</title>
+    <meta name="description" content="@description" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:site_name" content="@siteName" />
+    @if (!string.IsNullOrEmpty(commonPack.OgImage))
+    {
+        <meta property="og:image" content="@commonPack.OgImage" />
+    }
+
+    <!-- Library CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <!-- Custom Layout CSS -->
+    <link rel="stylesheet" href="@layoutPath/Contents/layout.css">
+
+    @RenderSection("Styles", false)
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1 class="logo">
+                <a href="/" title="홈으로 이동">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M12 2v20M5 8h14" />
+                    </svg>
+                    <span>서부제일교회</span>
+                </a>
+            </h1>
+
+            <nav class="gnb">
+                <ul>
+                    @foreach (var menu in gnbMenus.Where(x => x.Depth == 1 && x.IsDisplay))
+                    {
+                        <li>
+                            <a href="@menu.Url" target="@menu.Target">@menu.Name</a>
+                        </li>
+                    }
+                </ul>
+
+                <div class="auth-menu">
+                    @if (!commonPack.IsLoggedIn)
+                    {
+                        <a href="/Member/Login">로그인</a>
+                    }
+                    else
+                    {
+                        <a href="/Member/Logout">로그아웃</a>
+                        if (commonPack.IsAdmin)
+                        {
+                            <a href="/Admin" target="_blank" class="admin-link">관리자</a>
+                        }
+                    }
+                </div>
+            </nav>
+
+            <button type="button" class="mobile-menu-btn" aria-label="메뉴 열기" aria-expanded="false">
+                <span class="sr-only">메뉴</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="content">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #2563eb;" aria-hidden="true">
+                        <path d="M12 2v20M5 8h14" />
+                    </svg>
+                    <div>
+                        <h3>서부제일교회</h3>
+                        <p>담임목사 김목사</p>
+                    </div>
+                </div>
+
+                <div class="footer-info">
+                    <address style="font-style: normal;">
+                        (54594) 서울특별시 강서구 서부로 37 서부제일교회<br>
+                        Tel. 02)123-4567~8 | Fax. 02)123-4569
+                    </address>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Copyright&copy; @DateTime.Now.Year 서부제일교회. All rights reserved. Designed by Claude Code</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Library JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Custom Layout JS -->
+    <script src="@layoutPath/Scripts/layout.js"></script>
+
+    @RenderSection("Scripts", false)
+</body>
+</html>
