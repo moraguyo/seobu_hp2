@@ -19,7 +19,7 @@
     List<int> activeMenus = commonPack.ActiveMenus ?? new List<int>();
     Sitemenu LNB = commonPack.Lnb ?? new Sitemenu();
     string layoutType = commonPack.LayoutType;
-    string layoutPath = "/UserData/yeram/Layouts/yeram_Layout";
+    string layoutPath = "/UserData/sjchsjch/Layouts/sjchsjch_Layout";
     var title = Html.Raw(commonPack.Title + (string.IsNullOrEmpty(commonPack.Title) ? "" : " - ") + commonPack.SiteName);
 
     DocumentActs documentActs = new DocumentActs(db);
@@ -70,25 +70,17 @@
 }
 
 @section Styles {
-    <!-- Library CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css">
-
     <!-- Custom CSS -->
     <link rel="stylesheet" href="@cssFile">
 }
 
 @section Scripts {
-    <!-- Library JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-
     <!-- Custom JS -->
     <script src="@jsFile"></script>
 }
 
 <section id="main1">
-    @Html.Action("Slider", "Widget", new { moduleU = 7804, slideTime = 5000, startDayKeyName = "startDate", expDayKeyName = "endDate", viewPath = "UserData/yeram/Widgets/Views/Slider.cshtml" })
+    @Html.Action("Slider", "Widget", new { moduleU = 7804, slideTime = 5000, startDayKeyName = "startDate", expDayKeyName = "endDate", viewPath = "UserData/sjchsjch/Widgets/Views/Slider.cshtml" })
 </section>
 
 <section id="main2">
@@ -183,30 +175,78 @@
         </p>
 
         <div class="dept-grid row justify-content-center">
-            @{
-                var depts = new[] {
-                    new { name = "영아부", age = "0–3세" },
-                    new { name = "유치부", age = "4–7세" },
-                    new { name = "유년부", age = "초1–초3" },
-                    new { name = "초등부", age = "초4–초6" },
-                    new { name = "중등부", age = "중1–중3" },
-                    new { name = "고등부", age = "고1–고3" },
-                    new { name = "청년부", age = "19–34세" },
-                    new { name = "어린이 영어예배부", age = "초등" }
-                };
-            }
-            @foreach (var dept in depts)
-            {
-                <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
-                    <a href="#" class="dept-link">
-                        <div class="info">
-                            <span class="name">@dept.name</span>
-                            <span class="age">@dept.age</span>
-                        </div>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </a>
-                </div>
-            }
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">영아부</span>
+                        <span class="age">0–3세</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">유치부</span>
+                        <span class="age">4–7세</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">유년부</span>
+                        <span class="age">초1–초3</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">초등부</span>
+                        <span class="age">초4–초6</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">중등부</span>
+                        <span class="age">중1–중3</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">고등부</span>
+                        <span class="age">고1–고3</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">청년부</span>
+                        <span class="age">19–34세</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-3" data-aos="fade-up">
+                <a href="#" class="dept-link">
+                    <div class="info">
+                        <span class="name">어린이 영어예배부</span>
+                        <span class="age">초등</span>
+                    </div>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
         </div>
     </div>
 </section>
@@ -218,27 +258,46 @@
         </div>
 
         <div class="ministry-grid row">
-            @{
-                var ministries = new[] {
-                    new { label = "양육", img = "/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_edification.jpg" },
-                    new { label = "전도", img = "/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_evangelism.jpg" },
-                    new { label = "선교", img = "/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_mission.jpg" },
-                    new { label = "문화", img = "/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_culture.jpg" }
-                };
-            }
-            @foreach (var m in ministries)
-            {
-                <article class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
-                    <a href="#" class="ministry-item">
-                        <img src="@m.img" alt="@m.label 사역 이미지" loading="lazy">
-                        <div class="overlay"></div>
-                        <div class="content">
-                            <h3>@m.label</h3>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                        </div>
-                    </a>
-                </div>
-            }
+            <article class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                <a href="#" class="ministry-item">
+                    <img src="/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_edification.jpg" alt="양육 사역 이미지" loading="lazy">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h3>양육</h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </article>
+            <article class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                <a href="#" class="ministry-item">
+                    <img src="/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_evangelism.jpg" alt="전도 사역 이미지" loading="lazy">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h3>전도</h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </article>
+            <article class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                <a href="#" class="ministry-item">
+                    <img src="/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_mission.jpg" alt="선교 사역 이미지" loading="lazy">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h3>선교</h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </article>
+            <article class="col-lg-3 col-md-6 mb-4" data-aos="fade-up">
+                <a href="#" class="ministry-item">
+                    <img src="/UserData/sjchsjch/Layouts/sjchsjch_Layout_temp/images/ministry_culture.jpg" alt="문화 사역 이미지" loading="lazy">
+                    <div class="overlay"></div>
+                    <div class="content">
+                        <h3>문화</h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                </a>
+            </article>
         </div>
     </div>
 </section>
