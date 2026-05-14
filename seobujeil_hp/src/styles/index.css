@@ -1,0 +1,7 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import '@figma/astraui/styles.css';
+
+html, body {
+  position: relative;
+}

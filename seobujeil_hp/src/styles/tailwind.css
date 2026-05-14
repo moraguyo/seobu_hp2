@@ -1,0 +1,16 @@
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+
+@theme {
+  --color-beige: #F5F0E6;
+  --color-offwhite: #FAFAF8;
+  --color-sage: #D2D9D2;
+  --color-sage-light: #E8EFE8;
+  --color-dark: #2C302E;
+  
+  --font-sans: 'Pretendard', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-script: 'Pinyon Script', cursive;
+}
+
+@import 'tw-animate-css';
