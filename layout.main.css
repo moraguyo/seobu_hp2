@@ -1,0 +1,475 @@
+/* layout.main.css */
+
+/* Main Content Common */
+section {
+    position: relative;
+    width: 100%;
+}
+
+.sec-title {
+    font-family: var(--font-serif);
+    font-size: 2.667rem; /* 48px / 18 */
+    color: var(--color-dark);
+}
+
+@media (max-width: 768px) {
+    .sec-title {
+        font-size: 2.222rem; /* 40px / 18 */
+    }
+}
+
+.btn-more {
+    font-size: 0.778rem; /* 14px / 18 */
+    color: rgba(44, 48, 46, 0.6);
+    display: flex;
+    align-items: center;
+    gap: 0.222rem;
+    transition: color 0.3s ease;
+}
+
+.btn-more:hover {
+    color: var(--color-dark);
+}
+
+/* main1 - Slider (CMS Widget) */
+#main1 {
+    height: 100vh;
+    width: 100%;
+}
+
+/* main2 - Welcome Section */
+#main2 {
+    height: 300vh;
+    background-color: var(--color-beige);
+}
+
+#main2 .sticky-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#main2 .abstract-bg {
+    position: absolute;
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+    transition: width 0.1s linear, height 0.1s linear, border-radius 0.1s linear;
+}
+
+#main2 .overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transition: opacity 0.1s linear;
+}
+
+#main2 .cross-icon {
+    position: absolute;
+    z-index: 10;
+    color: var(--color-sage);
+    opacity: 0.8;
+}
+
+#main2 .text-layer {
+    position: absolute;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    color: var(--color-dark);
+    transition: transform 0.1s linear, color 0.1s linear;
+}
+
+#main2 .text-layer h2 {
+    font-family: var(--font-serif);
+    font-size: 3.556rem; /* 64px / 18 */
+    letter-spacing: 0.05em;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    #main2 .text-layer h2 {
+        font-size: 2.222rem;
+    }
+}
+
+#main2 .text-layer .welcome-script {
+    font-family: var(--font-script);
+    font-size: 4.444rem; /* 80px / 18 */
+    margin-bottom: -1.333rem;
+    opacity: 0.9;
+    padding-right: 2.667rem;
+    color: var(--color-sage);
+}
+
+@media (max-width: 768px) {
+    #main2 .text-layer .welcome-script {
+        font-size: 2.778rem;
+    }
+}
+
+#main2 .button-group {
+    margin-top: 3.556rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.778rem;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.icon-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.667rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.icon-button:hover {
+    transform: translateY(-4px);
+}
+
+.icon-button .icon-circle {
+    width: 3.556rem;
+    height: 3.556rem;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.icon-button:hover .icon-circle {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.icon-button span {
+    color: #fff;
+    font-size: 0.778rem;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+}
+
+/* main3 - Sermon Section */
+#main3 {
+    background-color: var(--color-offwhite);
+    padding: 7.111rem 0; /* 128px / 18 */
+}
+
+#main3 .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.667rem;
+}
+
+#main3 .sermon-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.778rem;
+}
+
+@media (max-width: 768px) {
+    #main3 .sermon-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sermon-item {
+    cursor: pointer;
+}
+
+.sermon-item .thumb {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: 0.889rem;
+    overflow: hidden;
+    margin-bottom: 1.111rem;
+    background-color: var(--color-sage-light);
+    position: relative;
+}
+
+.sermon-item .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.sermon-item:hover .thumb img {
+    transform: scale(1.05);
+}
+
+.sermon-item h3 {
+    font-size: 1.167rem; /* 21px / 18 */
+    font-weight: 700;
+    margin-bottom: 0.444rem;
+    transition: color 0.3s ease;
+}
+
+.sermon-item p {
+    font-size: 0.778rem;
+    color: rgba(44, 48, 46, 0.5);
+}
+
+/* main4 - Next Gen */
+#main4 {
+    background-color: var(--color-beige);
+    padding: 7.111rem 0;
+    text-align: center;
+}
+
+#main4 .sec-desc {
+    font-size: 1.111rem;
+    font-weight: 300;
+    margin-bottom: 3.556rem;
+    opacity: 0.8;
+}
+
+#main4 .dept-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.111rem 0.889rem;
+    max-width: 55.556rem; /* 1000px / 18 */
+    margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+    #main4 .dept-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.dept-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.778rem 1.333rem;
+    border-radius: 9999px;
+    background-color: #fff;
+    border: 1px solid var(--color-beige);
+    transition: all 0.3s ease;
+}
+
+.dept-link:hover {
+    border-color: var(--color-sage);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.dept-link .info {
+    display: flex;
+    align-items: center;
+    gap: 0.556rem;
+}
+
+.dept-link .name {
+    font-weight: 700;
+    font-size: 0.833rem;
+}
+
+.dept-link .age {
+    font-size: 0.722rem;
+    opacity: 0.5;
+}
+
+/* main5 - Ministry */
+#main5 {
+    background-color: var(--color-offwhite);
+    padding: 7.111rem 0;
+}
+
+#main5 .ministry-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.333rem;
+}
+
+@media (max-width: 1024px) {
+    #main5 .ministry-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    #main5 .ministry-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ministry-item {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 0.889rem;
+    overflow: hidden;
+    background-color: var(--color-sage-light);
+}
+
+.ministry-item img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.ministry-item:hover img {
+    transform: scale(1.1);
+}
+
+.ministry-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.4), transparent);
+    transition: opacity 0.5s ease;
+}
+
+.ministry-item .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.667rem;
+    color: #fff;
+}
+
+.ministry-item h3 {
+    font-size: 1.333rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* main6 - Notice */
+#main6 {
+    height: 23.333rem; /* 420px / 18 */
+    background-color: var(--color-beige);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+#main6 .bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#main6 .bg-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+}
+
+#main6 .bg-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+#main6 .content-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2.667rem;
+    padding: 0 4.444rem;
+}
+
+@media (max-width: 768px) {
+    #main6 .content-row {
+        flex-direction: column;
+        text-align: center;
+        padding: 0 1.111rem;
+    }
+}
+
+#main6 .text-area {
+    flex: 1;
+}
+
+#main6 .text-area .tag {
+    font-size: 0.667rem;
+    letter-spacing: 0.3em;
+    opacity: 0.5;
+    margin-bottom: 0.889rem;
+    text-transform: uppercase;
+}
+
+#main6 .text-area h2 {
+    font-size: 1.556rem;
+    line-height: 1.6;
+}
+
+.btn-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.667rem;
+    padding: 0.778rem 1.556rem;
+    border-radius: 9999px;
+    background-color: #fff;
+    border: 1px solid var(--color-beige);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-notice:hover {
+    border-color: var(--color-sage);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* main7 - Marquee */
+#main7 {
+    background-color: #D1E054;
+    padding: 1.111rem 0;
+    overflow: hidden;
+    display: flex;
+}
+
+.marquee-container {
+    display: flex;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    display: flex;
+    gap: 1.778rem;
+    padding-right: 1.778rem;
+    animation: marquee 30s linear infinite;
+}
+
+.marquee-content span {
+    font-weight: 700;
+    font-size: 0.889rem;
+    letter-spacing: 0.2em;
+    color: rgba(44, 48, 46, 0.9);
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
